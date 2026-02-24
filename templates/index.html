@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>理性占星助手</title>
+
+    <style>
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            text-align: center;
+            padding: 30px;
+            position: relative;
+            z-index: 0;
+        }
+
+        /*背景圖層 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("../static/images/stars.jpg");
+            background-size: cover;
+            background-position: center;
+            opacity: 0.7;
+            filter: brightness(0.85) blur(2px);
+            z-index: -1;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            text-align: left;
+            width: 70%;
+            margin: 30px auto;
+            background: rgba(255,255,255,0.65);
+            padding: 15px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>理性療癒星盤分析</h1>
+        <p>用邏輯理解自己，用溫柔對待自己</p>
+    </div>
+
+    <form method="POST">
+		姓名：<input type="text" name="name" placeholder="你的名字"><br>
+    
+		年份：<input type="number" name="year" placeholder="1995" required><br>
+    
+		月份：<input type="number" name="month" placeholder="7" required><br>
+    
+		日期：<input type="number" name="day" placeholder="25" required><br>
+    
+		小時：<input type="number" name="hour" placeholder="14" required><br>
+    
+		分鐘：<input type="number" name="minute" placeholder="30" required><br>
+    
+		城市：<input type="text" name="city" placeholder="Taipei" required><br>
+    
+		<button type="submit">產生分析結果 ✨</button>
+    </form>
+<br>
+
+	
+    <hr>
+	
+	<pre>
+		{% if result %}
+			<div class="result-box">
+			<h2>你的專屬解析：</h2>
+			<p>{{ result }}</p>
+			</div>
+		{% endif %}
+	</pre>	
+
+    <pre>✨ 願這份說明書能為你帶來一點點力量 ✨</pre>
+</body>
+</html>
